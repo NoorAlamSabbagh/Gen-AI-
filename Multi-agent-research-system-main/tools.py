@@ -1,11 +1,14 @@
+from pathlib import Path
+from dotenv import load_dotenv
+
+load_dotenv(Path(__file__).parent / ".env")
+
 from langchain.tools import tool 
 import requests
 from bs4 import BeautifulSoup
 from tavily import TavilyClient
 import os 
-from dotenv import load_dotenv
 from rich import print
-load_dotenv()
 
 tavily = TavilyClient(api_key=os.getenv("TAVILY_API_KEY"))
 

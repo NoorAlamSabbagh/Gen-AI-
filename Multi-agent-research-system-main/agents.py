@@ -1,14 +1,16 @@
-from langchain.agents import create_agent
-from langchain_openai import ChatOpenAI
-from langchain_core.prompts import ChatPromptTemplate
-from langchain_core.output_parsers import StrOutputParser
-from tools import web_search , scrape_url 
+from pathlib import Path
 from dotenv import load_dotenv
 
-load_dotenv()
+load_dotenv(Path(__file__).parent / ".env")
 
-#model setup 
-llm = ChatOpenAI(model = "gpt-4o-mini",temperature=0)
+from langchain.agents import create_agent
+from langchain_ollama import ChatOllama
+from langchain_core.prompts import ChatPromptTemplate
+from langchain_core.output_parsers import StrOutputParser
+from tools import web_search, scrape_url
+
+# Model setup (Ollama local - free, no API key required)
+llm = ChatOllama(model="llama3.2", base_url="http://127.0.0.1:11434", temperature=0)
 
 
 #1st agent 
